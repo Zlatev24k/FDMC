@@ -1,0 +1,20 @@
+﻿ @model List<Cat>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Fluffy Duffy Munchkin Cats</h1>
+</div>
+    @foreach (var cat in Model)
+    {
+        <a asp-controller="Cats" asp-action="CatDetails" asp-route-id="@cat.Id">
+            <ul>
+                <li>@cat.Name</li>
+            </ul>
+        </a>
+    }
+    <p>
+        <a class="btn btn-primary" asp-action="AddCat">Add Cat</a>
+    </p>
+

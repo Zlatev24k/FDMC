@@ -1,0 +1,32 @@
+﻿@using FDMC.Models;
+@model Cat;
+@{
+    ViewData["Title"] = "AddCat";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Add а cat</h1>
+</div>
+<form asp-action="AddCatForm" asp-controller="Cats" method="post">
+
+    <label class="mt-4">Name</label>
+    <input type="text" class="form-control" asp-for="Name"></input>
+    <span asp-validation-for="Name" class="text-danger"></span>
+   
+    <label class="mt-4">Age</label>
+    <input type="number" class="form-control" step="1" asp-for="Age"></input>
+    <span asp-validation-for="Age" class="text-danger"></span>
+
+    <label class="mt-4">Breed</label>
+    <input type="text" class="form-control" asp-for="Breed"></input>
+    <span asp-validation-for="Breed" class="text-danger"></span>
+
+    <label class="mt-4">ImageUrl</label>
+    <input type="text" class="form-control" asp-for="ImageUrl"></input>
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+
+    <button class="btn btn-primary mt-4" type="submit">Add</button>
+</form>
+@section Scripts{
+    <partial name ="_ValidationScriptsPartial"></partial>
+}
